@@ -20,9 +20,386 @@
       overscroll-behavior: none;
     }
   </style>
+<style id="yb-gift-css">
+/* ===== 嫣宝礼物盒开场 ===== */
+.yb-gift-scene {
+  position: absolute; inset: 0; z-index: 1180; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.75s ease 0.05s;
+}
+.yb-gift-scene.yb-leaving { opacity: 0; pointer-events: none; }
+.yb-gift-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 62%, rgba(120, 28, 52, 0.38), transparent 70%),
+    radial-gradient(ellipse 120% 70% at 50% 110%, rgba(60, 30, 70, 0.55), transparent 70%),
+    linear-gradient(180deg, #04061a 0%, #070b24 42%, #0b0a26 70%, #120a22 100%);
+}
+.yb-gift-aurora { position: absolute; left: -20%; right: -20%; top: -6%; height: 52%; filter: blur(26px); opacity: 0.55; mix-blend-mode: screen; pointer-events: none; }
+.yb-gift-aurora i { position: absolute; display: block; border-radius: 50%; }
+.yb-gift-aurora i:nth-child(1) { left: 5%; top: 10%; width: 70%; height: 46%; background: radial-gradient(ellipse, rgba(70, 255, 190, 0.42), transparent 68%); animation: ybAuroraA 11s ease-in-out infinite alternate; }
+.yb-gift-aurora i:nth-child(2) { left: 35%; top: 0%; width: 65%; height: 52%; background: radial-gradient(ellipse, rgba(150, 110, 255, 0.40), transparent 68%); animation: ybAuroraB 14s ease-in-out infinite alternate; }
+.yb-gift-aurora i:nth-child(3) { left: 18%; top: 22%; width: 60%; height: 34%; background: radial-gradient(ellipse, rgba(255, 120, 190, 0.26), transparent 70%); animation: ybAuroraA 17s ease-in-out infinite alternate-reverse; }
+@keyframes ybAuroraA { 0% { transform: translateX(-8%) skewX(-12deg) scaleY(0.9); opacity: 0.6; } 100% { transform: translateX(10%) skewX(10deg) scaleY(1.15); opacity: 1; } }
+@keyframes ybAuroraB { 0% { transform: translateX(8%) skewX(14deg); opacity: 0.55; } 100% { transform: translateX(-10%) skewX(-8deg); opacity: 1; } }
+.yb-gift-stars i { position: absolute; display: block; border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(255, 244, 214, 0.9); animation: ybTwinkle ease-in-out infinite alternate; }
+@keyframes ybTwinkle { 0% { opacity: 0.15; transform: scale(0.7); } 100% { opacity: 1; transform: scale(1.15); } }
+.yb-gift-bokeh i { position: absolute; display: block; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 140, 0.55), rgba(255, 180, 90, 0.18) 55%, transparent 72%); filter: blur(1.5px); animation: ybBokeh ease-in-out infinite alternate; }
+@keyframes ybBokeh { 0% { transform: translate(0, 0) scale(0.9); opacity: 0.35; } 100% { transform: translate(10px, -26px) scale(1.12); opacity: 0.85; } }
+.yb-gift-snow i { position: absolute; top: -4%; display: block; border-radius: 50%; background: rgba(255, 255, 255, 0.92); box-shadow: 0 0 4px rgba(220, 235, 255, 0.7); animation: ybSnow linear infinite; }
+@keyframes ybSnow { 0% { transform: translate(0, -10px); opacity: 0; } 8% { opacity: 0.9; } 50% { transform: translate(14px, 52vh); } 92% { opacity: 0.8; } 100% { transform: translate(-10px, 106vh); opacity: 0; } }
+
+.yb-gift-head { position: relative; z-index: 3; text-align: center; margin-bottom: clamp(10px, 3vh, 30px); animation: ybTitleIn 1.2s ease-out both; transition: opacity 0.45s ease, transform 0.45s ease; padding: 0 20px; }
+.yb-gift-head .k { font-size: 12px; letter-spacing: 5px; color: rgba(255, 228, 174, 0.95); text-shadow: 0 0 12px rgba(255, 200, 120, 0.6); margin-bottom: 8px; }
+.yb-gift-head .t { font-size: 16px; font-weight: 500; line-height: 1.6; color: rgba(255, 246, 252, 0.95); text-shadow: 0 0 18px rgba(255, 198, 228, 0.5), 0 2px 10px rgba(0, 0, 0, 0.65); }
+
+.yb-gift-stage {
+  --s: 1;
+  position: relative; z-index: 3;
+  width: calc(340px * var(--s)); height: calc(330px * var(--s));
+  perspective: calc(1100px * var(--s));
+  animation: ybStageIn 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (max-width: 380px) { .yb-gift-stage { --s: 0.9; } }
+@media (max-height: 700px) { .yb-gift-stage { --s: 0.86; } }
+@media (min-width: 900px) { .yb-gift-stage { --s: 1.18; } }
+@keyframes ybStageIn { 0% { opacity: 0; transform: translateY(40px) scale(0.82); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+.yb-gift-aura {
+  position: absolute; left: 50%; top: calc(262px * var(--s)); width: calc(330px * var(--s)); height: calc(90px * var(--s));
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 214, 130, 0.55), rgba(255, 170, 90, 0.22) 40%, transparent 70%);
+  filter: blur(6px); animation: ybAura 3.2s ease-in-out infinite;
+}
+@keyframes ybAura { 0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.92); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } }
+.yb-gift-shadow { position: absolute; left: 50%; top: calc(258px * var(--s)); width: calc(230px * var(--s)); height: calc(34px * var(--s)); transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.7), transparent 70%); }
+
+.yb-orbit { position: absolute; left: 50%; top: calc(160px * var(--s)); width: 0; height: 0; animation: ybOrbit var(--d, 9s) linear infinite; animation-delay: var(--dl, 0s); }
+.yb-orbit i { position: absolute; display: block; width: var(--z, 5px); height: var(--z, 5px); border-radius: 50%; transform: translate(calc(var(--r, 130px) * var(--s)), 0) scaleY(0.42); background: radial-gradient(circle, #fffbe6, #ffd36b 45%, rgba(255, 190, 80, 0) 75%); box-shadow: 0 0 10px 3px rgba(255, 210, 120, 0.65); animation: ybFly 2.4s ease-in-out infinite alternate; }
+@keyframes ybOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes ybFly { from { opacity: 0.35; } to { opacity: 1; } }
+
+.yb-gift-float { position: absolute; inset: 0; animation: ybFloat 4.2s ease-in-out infinite; transform-style: preserve-3d; }
+@keyframes ybFloat { 0%, 100% { transform: translateY(0) rotate(-0.6deg); } 50% { transform: translateY(calc(-9px * var(--s))) rotate(0.6deg); } }
+.yb-gift-wobble { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.35s ease; }
+.yb-gift-scene:hover .yb-gift-wobble, .yb-gift-scene:active .yb-gift-wobble { animation: ybWobble 0.9s ease-in-out; }
+@keyframes ybWobble { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-2.2deg) translateX(-2px); } 45% { transform: rotate(2deg) translateX(2px); } 70% { transform: rotate(-1deg); } }
+.yb-gift-world {
+  position: absolute; left: 50%; top: calc(160px * var(--s));
+  width: 0; height: 0; transform-style: preserve-3d;
+  transform: scale(var(--s)) rotateX(-20deg) rotateY(-28deg);
+}
+.yb-gift-dissolve { position: absolute; inset: 0; transform-style: preserve-3d; }
+
+.yb-face { position: absolute; left: 0; top: 0; transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+.yb-velvet-front { background:
+  radial-gradient(ellipse 90% 70% at 30% 20%, rgba(255, 120, 140, 0.30), transparent 60%),
+  linear-gradient(115deg, #8e1530 0%, #b3223f 28%, #9a1834 52%, #6d0d24 100%); }
+.yb-velvet-side { background:
+  linear-gradient(100deg, rgba(255,255,255,0.05), transparent 40%),
+  linear-gradient(180deg, #5e0b20 0%, #4a081a 55%, #350512 100%); }
+.yb-velvet-top { background: radial-gradient(ellipse at 50% 50%, #3a0612, #1c020a 80%); }
+.yb-velvet-lidtop { background:
+  radial-gradient(ellipse 70% 70% at 35% 30%, rgba(255, 140, 150, 0.34), transparent 62%),
+  linear-gradient(135deg, #a51c3a 0%, #c42a48 35%, #8c1430 70%, #6a0c24 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 214, 140, 0.35), inset 0 0 22px rgba(40, 0, 10, 0.55); }
+
+.yb-ribbon-v { position: absolute; top: 0; bottom: 0; left: 50%; width: 34px; margin-left: -17px;
+  background: linear-gradient(90deg, #8a6212 0%, #e9c466 14%, #fff3c4 32%, #f3d27a 50%, #d9a93e 72%, #fff0b8 86%, #9c7218 100%);
+  box-shadow: 0 0 10px rgba(255, 214, 120, 0.35); }
+.yb-ribbon-h { position: absolute; left: 0; right: 0; top: 50%; height: 30px; margin-top: -15px;
+  background: linear-gradient(180deg, #8a6212 0%, #e9c466 16%, #fff3c4 34%, #f3d27a 52%, #d9a93e 74%, #fff0b8 88%, #9c7218 100%);
+  box-shadow: 0 0 10px rgba(255, 214, 120, 0.35); }
+.yb-ribbon-top-x { position: absolute; top: 0; bottom: 0; left: 50%; width: 34px; margin-left: -17px;
+  background: linear-gradient(90deg, #9c7218, #f6d980 25%, #fff6cf 45%, #e2b64c 75%, #9c7218); }
+.yb-ribbon-top-z { position: absolute; left: 0; right: 0; top: 50%; height: 34px; margin-top: -17px;
+  background: linear-gradient(180deg, #9c7218, #f6d980 25%, #fff6cf 45%, #e2b64c 75%, #9c7218); }
+.yb-sheen { position: absolute; inset: -20%; pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.0) 44%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 0) 56%, transparent 62%);
+  transform: translateX(-80%); animation: ybSheen 4.2s ease-in-out infinite; mix-blend-mode: screen; }
+@keyframes ybSheen { 0%, 55% { transform: translateX(-80%); } 85%, 100% { transform: translateX(80%); } }
+.yb-edge-gold { box-shadow: inset 0 2px 0 rgba(255, 222, 150, 0.55), inset 0 -3px 0 rgba(60, 0, 12, 0.5); }
+
+.yb-lid { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.yb-inner-glow { position: absolute; left: -95px; top: -75px; width: 190px; height: 150px; transform: rotateX(90deg) translateZ(1px); pointer-events: none;
+  background: radial-gradient(ellipse, #fffbe0 0%, #ffd978 30%, rgba(255, 180, 80, 0.55) 55%, transparent 75%); opacity: 0; }
+.yb-beam { position: absolute; left: -80px; top: -520px; width: 160px; height: 520px; transform-origin: 50% 100%;
+  transform: rotateX(90deg) translateZ(0px); pointer-events: none; opacity: 0;
+  background: linear-gradient(to top, rgba(255, 244, 200, 0.95), rgba(255, 214, 130, 0.55) 35%, rgba(255, 190, 120, 0.18) 70%, transparent 100%);
+  clip-path: polygon(32% 100%, 68% 100%, 100% 0%, 0% 0%); filter: blur(3px); mix-blend-mode: screen; }
+
+.yb-bow { position: absolute; left: -85px; top: -80px; width: 170px; height: 100px; transform-style: preserve-3d; transform: translate3d(-4px, -24px, 0) rotateX(42deg) translateZ(46px); pointer-events: none; overflow: visible; }
+.yb-bow svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.yb-bow .half { transform-box: fill-box; transform-origin: 50% 100%; }
+
+.yb-tag-anchor { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: translate3d(92px, -104px, 84px); }
+.yb-tag-swing { position: relative; transform-origin: 50% 0; animation: ybTagSwing 4.6s ease-in-out infinite; transform-style: preserve-3d; }
+@keyframes ybTagSwing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+.yb-tag-string { position: absolute; left: -1px; top: 0; width: 2px; height: 30px; background: linear-gradient(#f7dc8e, #c89a38); transform-origin: 50% 0; transform: rotate(18deg); }
+.yb-tag { position: absolute; left: -46px; top: 26px; width: 92px; height: 58px; border-radius: 5px 9px 9px 5px;
+  background: linear-gradient(135deg, #fbf1d6, #f1dfb4 55%, #e3ca95);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(160, 110, 40, 0.45), inset 0 0 12px rgba(170, 120, 50, 0.25);
+  transform: rotate(14deg); transform-origin: 12% 8%; color: #6b3a12; text-align: center; font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif; }
+.yb-tag::before { content: ""; position: absolute; left: 6px; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle, #5a3a10, #2a1804); box-shadow: inset 0 0 0 1.5px #d9b25a; }
+.yb-tag .a { margin-top: 7px; font-size: 17px; font-weight: 700; letter-spacing: 2px; color: #7a1a2c; }
+.yb-tag .b { font-size: 11px; letter-spacing: 1px; color: #8a5a22; margin-top: 1px; }
+.yb-seal { position: absolute; right: -9px; bottom: -9px; width: 26px; height: 26px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff6b7a, #c8203a 55%, #7c0c20 100%);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.45), inset 0 0 0 2px rgba(255, 190, 150, 0.35);
+  color: #ffd9a0; font-size: 13px; line-height: 26px; text-align: center; }
+
+.yb-gift-prompt { position: relative; z-index: 3; margin-top: clamp(6px, 2vh, 22px); display: flex; flex-direction: column; align-items: center; gap: 12px; transition: opacity 0.35s ease; animation: ybTitleIn 1.4s ease-out 0.5s both; }
+.yb-tap-cue { position: relative; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; }
+.yb-tap-cue .ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(255, 224, 160, 0.85); box-shadow: 0 0 14px rgba(255, 210, 130, 0.5), inset 0 0 10px rgba(255, 210, 130, 0.3); animation: ybRing 2s ease-out infinite; }
+.yb-tap-cue .ring.r2 { animation-delay: 1s; }
+.yb-tap-cue .star { font-size: 20px; color: #ffe7a8; text-shadow: 0 0 12px rgba(255, 214, 120, 0.95); animation: ybStarPulse 2s ease-in-out infinite; }
+@keyframes ybRing { 0% { transform: scale(0.55); opacity: 0.95; } 100% { transform: scale(1.45); opacity: 0; } }
+@keyframes ybStarPulse { 0%, 100% { transform: scale(0.9) rotate(0deg); } 50% { transform: scale(1.15) rotate(20deg); } }
+.yb-gift-prompt .p { font-size: 15px; font-weight: 600; letter-spacing: 1.5px; color: #fff6e6; padding: 9px 20px; border-radius: 999px;
+  border: 1px solid rgba(255, 224, 180, 0.5); background: rgba(16, 20, 38, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 0 24px rgba(255, 204, 140, 0.28); text-shadow: 0 0 10px rgba(255, 210, 140, 0.6); }
+
+.yb-burst { position: absolute; left: 50%; top: calc(130px * var(--s)); width: 0; height: 0; z-index: 4; pointer-events: none; }
+.yb-burst i { position: absolute; left: 0; top: 0; display: block; opacity: 0; }
+.yb-burst i.spark { width: var(--z); height: var(--z); border-radius: 50%; background: radial-gradient(circle, #fffbe8, #ffd36b 50%, rgba(255, 180, 70, 0) 75%); box-shadow: 0 0 8px rgba(255, 214, 120, 0.9); }
+.yb-burst i.heart { font-size: var(--z); line-height: 1; color: #ff8fb1; text-shadow: 0 0 8px rgba(255, 120, 170, 0.9); }
+.yb-burst i.flake { font-size: var(--z); line-height: 1; color: #eef6ff; text-shadow: 0 0 6px rgba(200, 225, 255, 0.9); }
+.yb-burst i.sealbit { width: var(--z); height: var(--z); border-radius: 50%; background: #ffd978; box-shadow: 0 0 6px #ffcf6a; }
+.yb-seal-flash { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, #fff, #ffe29a 30%, transparent 70%); }
+.yb-greet { position: absolute; left: 50%; top: calc(40px * var(--s)); z-index: 5; transform: translate(-50%, 0); white-space: nowrap; opacity: 0; pointer-events: none;
+  font-family: "Snell Roundhand", "Apple Chancery", "Segoe Script", "Kaiti SC", "STKaiti", cursive; font-size: calc(30px * var(--s));
+  color: #fff1c9; text-shadow: 0 0 16px rgba(255, 206, 120, 0.95), 0 0 34px rgba(255, 150, 190, 0.55); letter-spacing: 1px; }
+
+/* ---- 拆礼盒动画 ---- */
+.yb-opening .yb-gift-head { opacity: 0; transform: translateY(-16px); }
+.yb-opening .yb-gift-prompt { opacity: 0; }
+.yb-opening .yb-gift-float { animation: none; }
+.yb-opening .yb-gift-wobble { animation: ybAnticip 0.32s ease-in-out both; }
+@keyframes ybAnticip { 0% { transform: scale(1); } 45% { transform: scale(1.05, 0.95); } 100% { transform: scale(1); } }
+.yb-opening .yb-seal { animation: ybSeal 0.55s ease-out both; }
+@keyframes ybSeal { 0% { transform: scale(1); filter: brightness(1); } 40% { transform: scale(1.45); filter: brightness(2.2); box-shadow: 0 0 22px 8px rgba(255, 220, 140, 0.95); } 70% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(0.2); opacity: 0; } }
+.yb-opening .yb-seal-flash { animation: ybSealFlash 0.6s ease-out 0.18s both; }
+@keyframes ybSealFlash { 0% { opacity: 0; transform: scale(0.2); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6); } }
+.yb-opening .yb-burst i.sealbit { animation: ybSealBit 0.9s cubic-bezier(0.1, 0.7, 0.3, 1) 0.2s both; }
+@keyframes ybSealBit { 0% { opacity: 0; transform: translate(0, 0) scale(0.4); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); } }
+.yb-opening .yb-bow .loopL { animation: ybBowL 0.85s cubic-bezier(0.3, 0.6, 0.3, 1) 0.12s both; }
+.yb-opening .yb-bow .loopR { animation: ybBowR 0.85s cubic-bezier(0.3, 0.6, 0.3, 1) 0.12s both; }
+.yb-opening .yb-bow .tailL { animation: ybTailL 0.9s ease-in 0.1s both; }
+.yb-opening .yb-bow .tailR { animation: ybTailR 0.9s ease-in 0.1s both; }
+.yb-opening .yb-bow .knot { animation: ybKnot 0.7s ease-in 0.25s both; }
+@keyframes ybBowL { 0% { transform: translate(0,0) rotate(0); opacity: 1; } 60% { opacity: 1; } 100% { transform: translate(-70px, -95px) rotate(-140deg) scale(0.7); opacity: 0; } }
+@keyframes ybBowR { 0% { transform: translate(0,0) rotate(0); opacity: 1; } 60% { opacity: 1; } 100% { transform: translate(70px, -95px) rotate(140deg) scale(0.7); opacity: 0; } }
+@keyframes ybTailL { 0% { transform: translate(0,0) rotate(0); opacity: 1; } 100% { transform: translate(-50px, -40px) rotate(-60deg); opacity: 0; } }
+@keyframes ybTailR { 0% { transform: translate(0,0) rotate(0); opacity: 1; } 100% { transform: translate(50px, -40px) rotate(60deg); opacity: 0; } }
+@keyframes ybKnot { 0% { transform: scale(1); opacity: 1; } 100% { transform: translateY(-60px) scale(1.6); opacity: 0; } }
+.yb-opening .yb-tag-anchor { animation: ybTagFly 0.9s ease-in 0.15s both; }
+@keyframes ybTagFly { 0% { opacity: 1; } 100% { opacity: 0; transform: translate3d(96px, -150px, 97px) rotate(30deg); } }
+
+.yb-opening .yb-lid { animation: ybLid 0.95s cubic-bezier(0.3, 0.7, 0.3, 1) 0.55s both; }
+@keyframes ybLid { 0% { transform: translate3d(0, 0, 0) rotateX(0deg); } 30% { transform: translate3d(0, -40px, -30px) rotateX(35deg); } 65% { transform: translate3d(0, -70px, -90px) rotateX(85deg); } 100% { transform: translate3d(0, -60px, -140px) rotateX(125deg); } }
+.yb-opening .yb-inner-glow { animation: ybInner 1.9s ease-out 0.6s both; }
+@keyframes ybInner { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0.85; } }
+.yb-opening .yb-beam { animation: ybBeam 1.9s ease-out 0.62s both; }
+@keyframes ybBeam { 0% { opacity: 0; transform: rotateX(90deg) scaleY(0.1) scaleX(0.5); } 30% { opacity: 1; transform: rotateX(90deg) scaleY(1) scaleX(1); } 75% { opacity: 0.95; transform: rotateX(90deg) scaleY(1.05) scaleX(1.5); } 100% { opacity: 0; transform: rotateX(90deg) scaleY(1.1) scaleX(2.2); } }
+.yb-opening .yb-burst i.spark, .yb-opening .yb-burst i.heart, .yb-opening .yb-burst i.flake { animation: ybErupt var(--t, 1.5s) cubic-bezier(0.12, 0.7, 0.3, 1) var(--dl, 0.6s) both; }
+@keyframes ybErupt { 0% { opacity: 0; transform: translate(0, 0) scale(0.3) rotate(0deg); } 10% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(var(--sc, 1)) rotate(var(--rot, 180deg)); } }
+.yb-opening .yb-greet { animation: ybGreet 1.7s ease-out 0.75s both; }
+@keyframes ybGreet { 0% { opacity: 0; transform: translate(-50%, 60px) scale(0.8); filter: blur(4px); } 30% { opacity: 1; filter: blur(0); } 75% { opacity: 1; transform: translate(-50%, -30px) scale(1); } 100% { opacity: 0; transform: translate(-50%, -70px) scale(1.04); } }
+.yb-opening .yb-gift-dissolve { animation: ybDissolve 1.0s ease-in 1.2s both; }
+@keyframes ybDissolve { 0% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); } 40% { filter: blur(0.5px) brightness(1.8); } 100% { opacity: 0; transform: translateY(-30px) scale(1.18); filter: blur(6px) brightness(2.6); } }
+.yb-opening .yb-orbit { animation-play-state: running; }
+.yb-opening .yb-gift-aura { animation: ybAuraBurst 1.8s ease-out 0.6s both; }
+@keyframes ybAuraBurst { 0% { opacity: 0.8; } 40% { opacity: 1; transform: translate(-50%, -50%) scale(1.6); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); } }
+.yb-opening .yb-gift-shadow { animation: ybFadeOut 0.8s ease-in 1.3s both; }
+@keyframes ybFadeOut { to { opacity: 0; } }
+.yb-gift-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 45%, rgba(255, 246, 214, 0.95), rgba(255, 214, 150, 0.55) 30%, transparent 70%); z-index: 6; }
+.yb-opening .yb-gift-flash { animation: ybFlash 1.3s ease-out 1.25s both; }
+@keyframes ybFlash { 0% { opacity: 0; } 35% { opacity: 0.85; } 100% { opacity: 0; } }
+
+.yb-beam2 { position: absolute; left: 50%; bottom: calc(196px * var(--s)); width: calc(150px * var(--s)); height: calc(330px * var(--s)); transform: translateX(-50%); pointer-events: none; opacity: 0; z-index: 2;
+  background: linear-gradient(to top, rgba(255, 248, 214, 0.95), rgba(255, 220, 140, 0.55) 40%, rgba(255, 200, 130, 0.15) 75%, transparent 100%);
+  clip-path: polygon(38% 100%, 62% 100%, 100% 0%, 0% 0%); filter: blur(4px); mix-blend-mode: screen; transform-origin: 50% 100%; }
+.yb-opening .yb-beam2 { animation: ybBeam2 1.7s ease-out 0.62s both; }
+@keyframes ybBeam2 { 0% { opacity: 0; transform: translateX(-50%) scaleY(0.1) scaleX(0.4); } 28% { opacity: 1; transform: translateX(-50%) scaleY(1) scaleX(0.9); } 70% { opacity: 0.9; transform: translateX(-50%) scaleY(1.05) scaleX(1.5); } 100% { opacity: 0; transform: translateX(-50%) scaleY(1.1) scaleX(2); } }
+.yb-core { position: absolute; left: 50%; top: calc(128px * var(--s)); width: calc(220px * var(--s)); height: calc(120px * var(--s)); transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; opacity: 0; z-index: 2;
+  background: radial-gradient(ellipse, rgba(255, 252, 230, 0.95), rgba(255, 214, 120, 0.55) 35%, transparent 72%); mix-blend-mode: screen; }
+.yb-opening .yb-core { animation: ybCore 1.8s ease-out 0.6s both; }
+@keyframes ybCore { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.8); } }
+.yb-greet { top: calc(-34px * var(--s)) !important; z-index: 5; }
+</style>
 </head>
 <body>
   <div id="root"></div>
+<div id="ybGiftScene" class="yb-gift-scene" role="button" tabindex="0" aria-label="轻触拆开老陈给嫣宝的圣诞礼物">
+  <div class="yb-gift-bg"></div>
+  <div class="yb-gift-aurora"><i></i><i></i><i></i></div>
+  <div class="yb-gift-stars"></div>
+  <div class="yb-gift-bokeh"></div>
+  <div class="yb-gift-snow"></div>
+  <div class="yb-gift-head"><div class="k">2026 · 致嫣宝</div><div class="t">老陈把这一年的 17 个瞬间，<br/>藏进了一份圣诞礼物</div></div>
+  <div class="yb-gift-stage">
+    <div class="yb-gift-aura"></div>
+    <div class="yb-gift-shadow"></div>
+    <div class="yb-beam2"></div><div class="yb-core"></div>
+    <div class="yb-gift-float"><div class="yb-gift-wobble"><div class="yb-gift-world">
+<div class="yb-gift-dissolve">
+  <div class="yb-face yb-velvet-top" style="width:190px;height:150px;margin:-95px 0 0 -75px;transform:rotateX(90deg) translateZ(-4px)"></div>
+  <div class="yb-inner-glow"></div>
+  <div class="yb-beam"></div>
+  <div class="yb-face yb-velvet-side yb-edge-gold" style="width:150px;height:112px;margin:-56px 0 0 -75px;transform:rotateY(90deg) translateZ(95px)"><div class="yb-ribbon-v"></div><div class="yb-sheen"></div></div>
+  <div class="yb-face yb-velvet-front yb-edge-gold" style="width:190px;height:112px;margin:-56px 0 0 -95px;transform:translateZ(75px)"><div class="yb-ribbon-v"></div><div class="yb-ribbon-h"></div><div class="yb-sheen"></div></div>
+  <div class="yb-lid">
+    <div class="yb-face yb-velvet-lidtop" style="width:206px;height:166px;margin:-83px 0 0 -103px;transform:rotateX(90deg) translateZ(30px)"><div class="yb-ribbon-top-x"></div><div class="yb-ribbon-top-z"></div><div class="yb-sheen"></div></div>
+    <div class="yb-face yb-velvet-side" style="width:166px;height:30px;margin:-15px 0 0 -83px;transform:rotateY(90deg) translateZ(103px);box-shadow:inset 0 2px 0 rgba(255,222,150,0.6), inset 0 -4px 8px rgba(0,0,0,0.45)"><div class="yb-ribbon-v"></div></div>
+    <div class="yb-face yb-velvet-front" style="width:206px;height:30px;margin:-15px 0 0 -103px;transform:translateZ(83px);box-shadow:inset 0 2px 0 rgba(255,222,150,0.6), inset 0 -4px 8px rgba(0,0,0,0.45)"><div class="yb-ribbon-v"></div><div class="yb-sheen"></div></div>
+
+  </div>
+<div class="yb-bow"><svg viewBox="0 0 170 100" aria-hidden="true">
+  <defs>
+    <linearGradient id="ybGoldA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset="0.35" stop-color="#f1cd6a"/><stop offset="0.7" stop-color="#c8962e"/><stop offset="1" stop-color="#8a6212"/></linearGradient>
+    <linearGradient id="ybGoldB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset="0.35" stop-color="#f1cd6a"/><stop offset="0.7" stop-color="#c8962e"/><stop offset="1" stop-color="#8a6212"/></linearGradient>
+    <radialGradient id="ybKnot" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#fff8dc"/><stop offset="0.5" stop-color="#f0c85e"/><stop offset="1" stop-color="#a87a1c"/></radialGradient>
+  </defs>
+  <g class="half tailL"><path d="M80 58 C70 70, 56 84, 40 96 L54 92 L52 100 C64 88, 76 74, 86 62 Z" fill="url(#ybGoldA)" stroke="#9c7218" stroke-width="0.8"/></g>
+  <g class="half tailR"><path d="M90 58 C100 70, 114 84, 130 96 L116 92 L118 100 C106 88, 94 74, 84 62 Z" fill="url(#ybGoldB)" stroke="#9c7218" stroke-width="0.8"/></g>
+  <g class="half loopL"><path d="M84 56 C70 30, 30 8, 14 24 C0 40, 30 62, 84 60 Z" fill="url(#ybGoldA)" stroke="#9c7218" stroke-width="1"/><path d="M78 54 C64 38, 36 22, 24 28 C18 36, 40 52, 76 56 Z" fill="#b8862a" opacity="0.55"/><path d="M72 40 C58 28, 38 20, 26 26" fill="none" stroke="#fff8dc" stroke-width="2" opacity="0.7" stroke-linecap="round"/></g>
+  <g class="half loopR"><path d="M86 56 C100 30, 140 8, 156 24 C170 40, 140 62, 86 60 Z" fill="url(#ybGoldB)" stroke="#9c7218" stroke-width="1"/><path d="M92 54 C106 38, 134 22, 146 28 C152 36, 130 52, 94 56 Z" fill="#b8862a" opacity="0.55"/><path d="M98 40 C112 28, 132 20, 144 26" fill="none" stroke="#fff8dc" stroke-width="2" opacity="0.7" stroke-linecap="round"/></g>
+  <g class="half knot"><ellipse cx="85" cy="57" rx="12" ry="10" fill="url(#ybKnot)" stroke="#9c7218" stroke-width="1"/><ellipse cx="81" cy="53" rx="4" ry="2.6" fill="#fffbe6" opacity="0.8"/></g>
+</svg></div>
+  <div class="yb-tag-anchor"><div class="yb-tag-swing"><div class="yb-tag-string"></div><div class="yb-tag"><div class="a">致 嫣宝</div><div class="b">From 老陈</div><div class="yb-seal">❤</div></div></div></div>
+</div></div></div></div>
+    <div class="yb-burst"><div class="yb-seal-flash"></div></div>
+    <div class="yb-greet">Merry Christmas, 嫣宝</div>
+  </div>
+  <div class="yb-gift-prompt"><div class="yb-tap-cue"><span class="ring"></span><span class="ring r2"></span><span class="star">✦</span></div><div class="p">轻触拆开老陈给嫣宝的圣诞礼物</div></div>
+  <div class="yb-gift-flash"></div>
+</div>
+<script id="yb-gift-js">
+(function () {
+  var scene = document.getElementById("ybGiftScene");
+  if (!scene) return;
+  function seed(n) { var x = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
+  function el(tag, cls, parent) { var e = document.createElement(tag); if (cls) e.className = cls; if (parent) parent.appendChild(e); return e; }
+  var stars = scene.querySelector(".yb-gift-stars");
+  for (var i = 0; i < 70; i++) {
+    var s = el("i", "", stars); var z = 1 + seed(i + 1) * 2.2;
+    s.style.left = seed(i + 11) * 100 + "%"; s.style.top = seed(i + 31) * 100 + "%";
+    s.style.width = s.style.height = z + "px";
+    s.style.animationDuration = 1.6 + seed(i + 51) * 3 + "s"; s.style.animationDelay = -seed(i + 71) * 4 + "s";
+  }
+  var bokeh = scene.querySelector(".yb-gift-bokeh");
+  for (var b = 0; b < 16; b++) {
+    var k = el("i", "", bokeh); var bz = 14 + seed(b + 91) * 46;
+    k.style.left = seed(b + 101) * 100 + "%"; k.style.top = 10 + seed(b + 121) * 85 + "%";
+    k.style.width = k.style.height = bz + "px";
+    k.style.animationDuration = 4 + seed(b + 131) * 5 + "s"; k.style.animationDelay = -seed(b + 141) * 6 + "s";
+  }
+  var snow = scene.querySelector(".yb-gift-snow");
+  for (var n = 0; n < 46; n++) {
+    var f = el("i", "", snow); var fz = 2 + seed(n + 151) * 3.6;
+    f.style.left = seed(n + 161) * 100 + "%"; f.style.width = f.style.height = fz + "px";
+    f.style.opacity = String(0.4 + seed(n + 171) * 0.6);
+    f.style.animationDuration = 7 + seed(n + 181) * 8 + "s"; f.style.animationDelay = -seed(n + 191) * 14 + "s";
+  }
+  var stage = scene.querySelector(".yb-gift-stage");
+  for (var o = 0; o < 9; o++) {
+    var orb = el("div", "yb-orbit", stage);
+    orb.style.setProperty("--d", 7 + seed(o + 201) * 7 + "s");
+    orb.style.setProperty("--dl", -seed(o + 211) * 9 + "s");
+    orb.style.animationDirection = o % 2 ? "reverse" : "normal";
+    var dot = el("i", "", orb);
+    dot.style.setProperty("--r", 125 + seed(o + 221) * 45 + "px");
+    dot.style.setProperty("--z", 3 + seed(o + 231) * 4 + "px");
+    if (o % 3 === 0) orb.style.top = "calc(190px * var(--s))";
+  }
+  var burst = stage.querySelector(".yb-burst");
+  var kinds = ["spark", "spark", "spark", "heart", "spark", "flake"];
+  for (var p = 0; p < 64; p++) {
+    var kind = kinds[p % kinds.length];
+    var it = el("i", kind, burst);
+    if (kind === "heart") it.textContent = "\u2665";
+    if (kind === "flake") it.textContent = "\u2744";
+    var ang = -Math.PI / 2 + (seed(p + 301) - 0.5) * Math.PI * 1.25;
+    var dist = 120 + seed(p + 311) * 260;
+    it.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+    it.style.setProperty("--dy", Math.sin(ang) * dist - 40 + "px");
+    it.style.setProperty("--z", (kind === "spark" ? 4 + seed(p + 321) * 6 : 11 + seed(p + 321) * 12) + "px");
+    it.style.setProperty("--t", 1.2 + seed(p + 331) * 0.8 + "s");
+    it.style.setProperty("--dl", 0.58 + seed(p + 341) * 0.3 + "s");
+    it.style.setProperty("--rot", (seed(p + 351) - 0.5) * 540 + "deg");
+    it.style.marginLeft = (seed(p + 361) - 0.5) * 120 + "px";
+  }
+  var tagAnchor = stage.querySelector(".yb-tag-anchor");
+  var tagRect = stage.querySelector(".yb-seal");
+  for (var q = 0; q < 22; q++) {
+    var sb = el("i", "sealbit", burst);
+    var a2 = seed(q + 401) * Math.PI * 2; var d2 = 30 + seed(q + 411) * 70;
+    sb.style.setProperty("--dx", Math.cos(a2) * d2 + "px");
+    sb.style.setProperty("--dy", Math.sin(a2) * d2 + "px");
+    sb.style.setProperty("--z", 2 + seed(q + 421) * 4 + "px");
+  }
+
+  var opened = false;
+  function unlockAudio() {
+    try {
+      var W = window.AudioContext || window.webkitAudioContext;
+      if (!W) return;
+      var ctx = window.__ybGiftAudio || (window.__ybGiftAudio = new W());
+      if (ctx.state === "suspended") ctx.resume().catch(function () {});
+      // iOS/微信：在手势里播放一段静音，确保解锁
+      var buf = ctx.createBuffer(1, 1, 22050);
+      var src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.start(0);
+      var notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.51, 1567.98, 1975.53];
+      var t0 = ctx.currentTime + 0.02;
+      notes.forEach(function (fq, idx) {
+        var t = t0 + idx * 0.1;
+        [[1, "triangle", 0.07], [2, "sine", 0.03], [3.01, "sine", 0.012]].forEach(function (h) {
+          var osc = ctx.createOscillator(); var g = ctx.createGain();
+          osc.type = h[1]; osc.frequency.setValueAtTime(fq * h[0], t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(h[2], t + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+          osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + 1.7);
+        });
+      });
+      // 开盖时的星光闪烁音
+      [2093, 2637, 2349, 3136, 2794].forEach(function (fq, idx) {
+        var t = t0 + 0.62 + idx * 0.07;
+        var osc = ctx.createOscillator(); var g = ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(fq, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.035, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+        osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t + 1);
+      });
+    } catch (e) { /* 静默 */ }
+  }
+  function igniteTree() {
+    var tries = 0;
+    (function attempt() {
+      var btns = document.querySelectorAll("button");
+      for (var i = 0; i < btns.length; i++) {
+        if ((btns[i].textContent || "").trim() === "点亮嫣宝的圣诞树") { btns[i].click(); return; }
+      }
+      if (++tries < 30) setTimeout(attempt, 80);
+    })();
+  }
+  function open() {
+    if (opened) return;
+    opened = true;
+    unlockAudio();
+    scene.classList.add("yb-opening");
+    scene.setAttribute("aria-label", "\u793c\u7269\u6b63\u5728\u6253\u5f00");
+    setTimeout(igniteTree, 1050);
+    setTimeout(function () { scene.classList.add("yb-leaving"); }, 2150);
+    setTimeout(function () { if (scene.parentNode) scene.parentNode.removeChild(scene); }, 3050);
+  }
+  scene.addEventListener("pointerup", function (e) { e.preventDefault(); open(); });
+  scene.addEventListener("click", function () { open(); });
+  scene.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+})();
+</script>
   <script src="./app.js" defer></script>
 </body>
 </html>
