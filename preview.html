@@ -303,6 +303,75 @@ html.yb-hudin #root > div > *:not(canvas):not(style) { animation: ybHudIn 1.0s e
 .yb-gift-bg,.yb-gift-aurora,.yb-gift-stars,.yb-gift-bokeh{transition: opacity 0.9s ease;}
 .yb-gift-scene.yb-leaving { opacity: 1; pointer-events: none; }
 </style>
+
+<style id="r3-refine-css">
+/* r3-1: greeting higher, fades before tree mid-rise */
+.yb-greet { position: fixed !important; left: 50% !important; top: 17vh !important; top: 17dvh !important; z-index: 7 !important; }
+.yb-opening .yb-greet { animation: r3Greet 2.0s ease-out 0.55s both !important; }
+@keyframes r3Greet { 0% { opacity: 0; transform: translate(-50%, 26px) scale(0.82); filter: blur(4px); } 22% { opacity: 1; filter: blur(0); } 55% { opacity: 1; transform: translate(-50%, -6px) scale(1); } 80% { opacity: 0; transform: translate(-50%, -26px) scale(1.03); } 100% { opacity: 0; transform: translate(-50%, -30px) scale(1.03); } }
+
+/* r3-2: tag pendulum sway around cord pivot (idle) */
+.v2-tagwrap { transform-origin: 0 -32px; animation: r3TagSway 4.2s ease-in-out infinite; }
+@keyframes r3TagSway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(8deg); } }
+.v2-tag { transform-origin: 4px 8px; animation: r3TagLag 4.2s ease-in-out infinite; }
+@keyframes r3TagLag { 0%, 100% { transform: rotate(13deg); } 25% { transform: rotate(17.5deg); } 50% { transform: rotate(19deg); } 75% { transform: rotate(17.5deg); } }
+
+/* r3-2: lid tilts, rotates up/back and floats away while fading */
+.v2-lid { transform-box: view-box; transform-origin: 210px 96px; }
+.yb-opening .v2-lid { animation: r3Lid 1.45s cubic-bezier(0.22,0.7,0.3,1) 0.40s both !important; }
+@keyframes r3Lid {
+  0%   { transform: perspective(900px) translate(0,0) rotateX(0deg) rotate(0deg) scale(1); opacity: 1; }
+  14%  { transform: perspective(900px) translate(0,-10px) rotateX(6deg) rotate(-1.5deg) scale(1.005); opacity: 1; }
+  38%  { transform: perspective(900px) translate(4px,-62px) rotateX(26deg) rotate(-8deg) scale(1.0); opacity: 1; }
+  64%  { transform: perspective(900px) translate(18px,-128px) rotateX(46deg) rotate(-17deg) scale(0.97); opacity: 0.92; }
+  84%  { transform: perspective(900px) translate(38px,-190px) rotateX(60deg) rotate(-26deg) scale(0.92); opacity: 0.55; }
+  100% { transform: perspective(900px) translate(58px,-250px) rotateX(70deg) rotate(-34deg) scale(0.86); opacity: 0; }
+}
+
+/* r3-3: anticipation charge-up on tap */
+.yb-charging .yb-gift-float { animation: none; }
+.yb-charging .yb-gift-wobble { animation: r3Charge 0.32s cubic-bezier(0.36,0.07,0.19,0.97) both; }
+@keyframes r3Charge {
+  0% { transform: translate(0,0) rotate(0) scale(1); }
+  15% { transform: translate(-3px,1px) rotate(-2.4deg) scale(0.975, 1.02); }
+  32% { transform: translate(3px,0) rotate(2.4deg) scale(1.0); }
+  50% { transform: translate(-2.5px,-1px) rotate(-1.8deg) scale(0.985, 1.015); }
+  68% { transform: translate(2px,0) rotate(1.4deg) scale(1.0); }
+  84% { transform: translate(-1px,-3px) rotate(-0.6deg) scale(1.035); }
+  100% { transform: translate(0,-1px) rotate(0) scale(1.02); }
+}
+.yb-charging .v2-box { animation: r3ChargeGlow 0.32s ease-out both; }
+@keyframes r3ChargeGlow {
+  0% { filter: drop-shadow(0 18px 22px rgba(0,0,0,0.55)) drop-shadow(0 0 0 rgba(255,214,120,0)); }
+  60% { filter: drop-shadow(0 18px 22px rgba(0,0,0,0.55)) drop-shadow(0 0 14px rgba(255,214,120,0.75)) brightness(1.12); }
+  100% { filter: drop-shadow(0 18px 22px rgba(0,0,0,0.55)) drop-shadow(0 0 30px rgba(255,226,150,1)) brightness(1.28); }
+}
+.yb-charging .yb-gift-aura, .yb-charging .v2-pedestal { animation: r3AuraCharge 0.32s ease-out both; }
+@keyframes r3AuraCharge { 0% { opacity: 0.8; } 100% { opacity: 1; filter: brightness(1.8) blur(2px); } }
+.yb-charging .yb-gift-prompt { opacity: 0; transition: opacity 0.15s ease; }
+
+/* r3-3: bottom HUD spacing on phones — lift canvas so subtitle clears pill buttons */
+@media (max-width: 600px) {
+  #root canvas { transform: translateY(-30px); }
+}
+
+/* r3-4: replay pill */
+#ybReplayBtn {
+  position: fixed; left: 8px; top: calc(max(8px, env(safe-area-inset-top)) + 36px);
+  z-index: 1140; height: 26px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid rgba(255, 226, 170, 0.32);
+  background: rgba(10, 14, 30, 0.38);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: rgba(255, 240, 214, 0.9); font-size: 11px; white-space: nowrap;
+  display: none; align-items: center; gap: 4px; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+  opacity: 0; transition: opacity 0.6s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#ybReplayBtn.yb-show { display: inline-flex; }
+#ybReplayBtn.yb-in { opacity: 0.82; }
+#ybReplayBtn.yb-hide { display: none !important; }
+</style>
 </head>
 <body>
   <div id="root"></div>
@@ -320,11 +389,11 @@ html.yb-hudin #root > div > *:not(canvas):not(style) { animation: ybHudIn 1.0s e
     <div class="v2-halo"></div><div class="v2-pedestal"></div><div class="yb-gift-float"><div class="yb-gift-wobble"><div class="v2-boxwrap">
 <svg class="v2-box" viewBox="0 0 420 420" aria-hidden="true">
 <defs>
-  <linearGradient id="v2Left" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#8e1430"/><stop offset="0.35" stop-color="#c9253f"/><stop offset="0.7" stop-color="#a81b36"/><stop offset="1" stop-color="#7c0f2a"/></linearGradient>
-  <linearGradient id="v2Right" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stop-color="#5c0a20"/><stop offset="0.5" stop-color="#4a0719"/><stop offset="1" stop-color="#2e0410"/></linearGradient>
+  <linearGradient id="v2Left" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#6a0c24"/><stop offset="0.22" stop-color="#b51f3c"/><stop offset="0.42" stop-color="#d42c49"/><stop offset="0.62" stop-color="#a3172f"/><stop offset="0.85" stop-color="#6e0b22"/><stop offset="1" stop-color="#4a0616"/></linearGradient>
+  <linearGradient id="v2Right" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stop-color="#52081c"/><stop offset="0.35" stop-color="#3e0616"/><stop offset="0.75" stop-color="#28030e"/><stop offset="1" stop-color="#170208"/></linearGradient>
   <linearGradient id="v2LidL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a0e28"/><stop offset="1" stop-color="#a3183a"/></linearGradient>
   <linearGradient id="v2LidR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a0a1e"/><stop offset="1" stop-color="#36040f"/></linearGradient>
-  <linearGradient id="v2Top" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#b4223f"/><stop offset="0.45" stop-color="#d8324f"/><stop offset="0.8" stop-color="#a31838"/><stop offset="1" stop-color="#7e0f2c"/></linearGradient>
+  <linearGradient id="v2Top" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a81b39"/><stop offset="0.3" stop-color="#d22c4b"/><stop offset="0.5" stop-color="#e0405c"/><stop offset="0.75" stop-color="#9c1533"/><stop offset="1" stop-color="#640a22"/></linearGradient>
   <radialGradient id="v2TopSheen" cx="0.38" cy="0.42" r="0.6"><stop offset="0" stop-color="#ff8aa0" stop-opacity="0.45"/><stop offset="1" stop-color="#ff8aa0" stop-opacity="0"/></radialGradient>
   <linearGradient id="v2GoldV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5e12"/><stop offset="0.18" stop-color="#e9bf55"/><stop offset="0.38" stop-color="#fff6cf"/><stop offset="0.55" stop-color="#f3cf6c"/><stop offset="0.8" stop-color="#c8962e"/><stop offset="1" stop-color="#7a520e"/></linearGradient>
   <linearGradient id="v2GoldVL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a8741c"/><stop offset="0.3" stop-color="#f6d878"/><stop offset="0.5" stop-color="#fff4c4"/><stop offset="0.75" stop-color="#d9a93e"/><stop offset="1" stop-color="#8e6214"/></linearGradient>
@@ -346,6 +415,11 @@ html.yb-hudin #root > div > *:not(canvas):not(style) { animation: ybHudIn 1.0s e
   <clipPath id="v2ClipTop"><polygon points="210,88 352,170 210,252 68,170"/></clipPath>
   <filter id="v2Soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
   <filter id="v2Glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<radialGradient id="r3VigL" cx="0.45" cy="0.35" r="0.85"><stop offset="0.45" stop-color="#ff9aae" stop-opacity="0.16"/><stop offset="0.75" stop-color="#3a0412" stop-opacity="0.12"/><stop offset="1" stop-color="#1a0108" stop-opacity="0.62"/></radialGradient>
+<radialGradient id="r3VigR" cx="0.3" cy="0.3" r="0.95"><stop offset="0.4" stop-color="#ff8aa0" stop-opacity="0.07"/><stop offset="0.75" stop-color="#20020b" stop-opacity="0.25"/><stop offset="1" stop-color="#0c0004" stop-opacity="0.7"/></radialGradient>
+<radialGradient id="r3VigT" cx="0.4" cy="0.45" r="0.8"><stop offset="0.5" stop-color="#ffb3c2" stop-opacity="0.10"/><stop offset="0.8" stop-color="#3a0412" stop-opacity="0.10"/><stop offset="1" stop-color="#22020c" stop-opacity="0.5"/></radialGradient>
+<linearGradient id="r3EdgeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb7c4" stop-opacity="0.55"/><stop offset="1" stop-color="#ffb7c4" stop-opacity="0"/></linearGradient>
+<linearGradient id="r3RibShL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.5" stop-color="#000" stop-opacity="0.42"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
 </defs>
 
 <!-- ===== body ===== -->
@@ -383,6 +457,15 @@ html.yb-hudin #root > div > *:not(canvas):not(style) { animation: ybHudIn 1.0s e
     <path d="M196 350 Q203 340 210 346 Q217 340 224 350"/>
   </g>
   <g fill="#fff1c0"><circle cx="92" cy="272" r="1.3"/><circle cx="328" cy="272" r="1.3"/><circle cx="210" cy="352" r="1.4"/></g>
+  <!-- r3: velvet vignette + edge sheen + ribbon cast shadow -->
+  <polygon points="80,206 210,281 210,361 80,286" fill="url(#r3VigL)"/>
+  <polygon points="210,281 340,206 340,286 210,361" fill="url(#r3VigR)"/>
+  <polygon points="82,210 92,216 92,290 82,284" fill="url(#r3EdgeL)" opacity="0.8"/>
+  <polygon points="166,255 174,259.5 174,339.5 166,335" fill="url(#r3RibShL)" opacity="0.8"/>
+  <polygon points="130,235 138,239.5 138,319.5 130,315" fill="url(#r3RibShL)" opacity="0.55"/>
+  <polygon points="282,239.5 290,235 290,315 282,319.5" fill="url(#r3RibShL)" opacity="0.7"/>
+  <polygon points="80,286 210,361 210,356 80,281" fill="#000" opacity="0.22"/>
+  <polygon points="210,361 340,286 340,281 210,356" fill="#000" opacity="0.3"/>
 </g>
 
 <!-- ===== inside of box (revealed when lid opens) ===== -->
@@ -423,6 +506,10 @@ html.yb-hudin #root > div > *:not(canvas):not(style) { animation: ybHudIn 1.0s e
     <path d="M336 170 q-10 -6 -16 0 q8 4 16 0"/>
   </g>
   <polyline points="68,170 210,88 352,170" fill="none" stroke="#ffe6a0" stroke-width="1.2" opacity="0.75"/>
+  <!-- r3: lid velvet vignette -->
+  <polygon points="210,88 352,170 210,252 68,170" fill="url(#r3VigT)"/>
+  <polygon points="68,170 210,252 210,278 68,196" fill="url(#r3VigL)" opacity="0.7"/>
+  <polygon points="210,252 352,170 352,196 210,278" fill="url(#r3VigR)" opacity="0.8"/>
 </g>
 
 <!-- ===== bow ===== -->
@@ -558,7 +645,9 @@ html.yb-hudin #root > div > *:not(canvas):not(style) { animation: ybHudIn 1.0s e
     if (opened) return;
     opened = true;
     unlockAudio();
-    scene.classList.add("yb-opening");
+    try { if (navigator.vibrate) navigator.vibrate([18, 40, 28]); } catch (e) {}
+    scene.classList.add("yb-charging");
+    setTimeout(function () { scene.classList.remove("yb-charging"); scene.classList.add("yb-opening"); }, 320);
     scene.setAttribute("aria-label", "\u793c\u7269\u6b63\u5728\u6253\u5f00");
     
     
@@ -663,8 +752,12 @@ html.yb-hudin #root > div > *:not(canvas):not(style) { animation: ybHudIn 1.0s e
     scene.appendChild(f);
     setTimeout(function(){ if(f.parentNode) f.remove(); }, 1800);
   }
+  var CHARGE=320;
   function open(){ if(opened) return; opened=true;
     document.documentElement.classList.add('yb-hudhide');
+    setTimeout(runOpen, CHARGE);
+  }
+  function runOpen(){
     setTimeout(ignite, START);
     setTimeout(function(){ scene.classList.add('yb-bgclear'); treeEntrance(); helix(); }, START+60);
     setTimeout(crownFlare, START+RISE-150);
@@ -677,6 +770,37 @@ html.yb-hudin #root > div > *:not(canvas):not(style) { animation: ybHudIn 1.0s e
   scene.addEventListener('pointerup', function(e){ e.preventDefault(); open(); });
   scene.addEventListener('click', open);
 })();</script>
+  <script id="r3-replay-js">
+(function(){
+  var btn=document.createElement('button');
+  btn.id='ybReplayBtn'; btn.type='button'; btn.setAttribute('aria-label','重看拆礼');
+  btn.innerHTML='<span aria-hidden="true">🎁</span><span>重看拆礼</span>';
+  document.body.appendChild(btn);
+  // stage has CSS perspective, which would trap position:fixed; move greeting to the scene root
+  var gr=document.querySelector('.yb-greet'); var scn=document.getElementById('ybGiftScene');
+  if(gr && scn && gr.parentNode!==scn) scn.appendChild(gr);
+  btn.addEventListener('pointerup', function(e){ e.stopPropagation(); });
+  btn.addEventListener('click', function(e){
+    e.stopPropagation(); e.preventDefault();
+    try { sessionStorage.setItem('ybReplay','1'); } catch (x) {}
+    location.reload();
+  });
+  function cleanActive(){
+    var bs=document.querySelectorAll('#root button');
+    var hasClean=false, hasCount=false;
+    for (var i=0;i<bs.length;i++){ var t=(bs[i].textContent||'').trim(); if(t==='纯净'||t==='显示按钮') hasClean=true; if(t.indexOf('距圣诞节')>=0) hasCount=true; }
+    return hasClean && !hasCount;
+  }
+  var shown=false;
+  setInterval(function(){
+    var scene=document.getElementById('ybGiftScene');
+    var ready=!scene && !!document.querySelector('#root canvas');
+    if(ready && !shown){ shown=true; btn.classList.add('yb-show'); requestAnimationFrame(function(){ btn.classList.add('yb-in'); }); }
+    if(!ready && shown){ shown=false; btn.classList.remove('yb-show','yb-in'); }
+    btn.classList.toggle('yb-hide', ready && cleanActive());
+  }, 250);
+})();
+</script>
   <script src="./app.js" defer></script>
 </body>
 </html>
