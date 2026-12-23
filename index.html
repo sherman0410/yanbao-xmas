@@ -430,6 +430,46 @@ html.yb-xmas #ybXmasSky { z-index: 2; }
   background: linear-gradient(180deg, #f7dc8e, #d9a93e); color: #5a3414; font-size: 14px; letter-spacing: 2px; cursor: pointer; }
 
 </style>
+<script id="yb-edition-boot">
+(function(){
+  var XMAS = Date.parse("2026-12-25T00:00:00+08:00");
+  var auto = Date.now() < XMAS ? "eve" : "christmas";
+  var ed = auto;
+  window.__ybEdition = ed;
+  document.documentElement.classList.add(ed === "eve" ? "yb-eve" : "yb-xmas");
+  // Eve: the tree app (and its 17 photos) is never loaded.
+  if (ed === "christmas") document.write('<script src="./app.js" defer><\/script>');
+})();
+</script>
+<style id="yb-eve-lock-css">
+html.yb-eve #root { display: none !important; }
+html.yb-eve .yb-gift-scene.yb-bgclear { background: transparent !important; }
+html.yb-eve .yb-gift-scene.yb-bgclear .yb-gift-bg { opacity: 1 !important; }
+html.yb-eve .yb-gift-scene.yb-bgclear .yb-gift-stars { opacity: 1 !important; }
+html.yb-eve .yb-gift-scene.yb-bgclear .yb-gift-snow { opacity: 1 !important; }
+#ybEveRoom { position: fixed; inset: 0; z-index: 1; overflow: hidden; color: #fff6e6;
+  background: radial-gradient(ellipse 90% 50% at 50% 70%, rgba(30, 60, 140, 0.42), transparent 70%), linear-gradient(180deg, #01030f 0%, #030a26 45%, #06143a 75%, #081a46 100%); }
+#ybEveRoom .stars i { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(255,244,214,0.9); animation: ybTwinkle 2.4s ease-in-out infinite alternate; }
+#ybEveRoom .moon { position: absolute; right: 14%; top: 16%; width: 64px; height: 64px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fffbe8, #ffe9ad 55%, #f3cf7a 100%); box-shadow: 0 0 40px 12px rgba(255, 226, 150, 0.35); }
+#ybEvePill { position: absolute; left: 50%; top: max(8px, env(safe-area-inset-top)); transform: translateX(-50%); z-index: 3;
+  height: 26px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255, 226, 170, 0.45); background: rgba(10, 14, 30, 0.45);
+  color: rgba(255, 240, 214, 0.95); font-size: 11px; white-space: nowrap; cursor: pointer; }
+#ybEveRoom .msg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 86%; text-align: center; }
+#ybEveRoom .msg .t { font-family: "Kaiti SC", "STKaiti", "Noto Serif CJK SC", serif; font-size: 30px; letter-spacing: 3px; color: #fff1c9; text-shadow: 0 0 18px rgba(255, 206, 120, 0.8); margin-bottom: 18px; }
+#ybEveRoom .msg p { margin: 0 0 10px; font-size: 16px; line-height: 1.8; color: rgba(240, 244, 255, 0.94); }
+#ybEveRoom .msg p.s { font-size: 13px; color: rgba(220, 228, 255, 0.7); }
+#ybEveRoom .letterbtn { margin-top: 14px; height: 36px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255, 226, 170, 0.5);
+  background: rgba(255, 226, 170, 0.12); color: #fff1cf; font-size: 14px; cursor: pointer; }
+/* Christmas Day: golden morning sky behind the tree */
+html.yb-xmas #ybXmasSky { z-index: 2; mix-blend-mode: normal; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 32% at 50% 6%, rgba(255, 244, 200, 0.95), rgba(255, 214, 130, 0.55) 45%, transparent 75%),
+    linear-gradient(180deg, rgba(255, 206, 120, 0.88) 0%, rgba(255, 184, 104, 0.70) 22%, rgba(255, 160, 110, 0.42) 42%, rgba(255, 170, 130, 0.16) 58%, transparent 72%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 70%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 70%);
+}
+</style>
 </head>
 <body>
   <div id="root"></div>
@@ -852,24 +892,18 @@ html.yb-xmas #ybXmasSky { z-index: 2; }
   var shown=false;
   setInterval(function(){
     var scene=document.getElementById('ybGiftScene');
-    var ready=!scene && !!document.querySelector('#root canvas');
+    var ready=!scene && (!!document.querySelector('#root canvas') || !!document.getElementById('ybEveRoom'));
     if(ready && !shown){ shown=true; btn.classList.add('yb-show'); requestAnimationFrame(function(){ btn.classList.add('yb-in'); }); }
     if(!ready && shown){ shown=false; btn.classList.remove('yb-show','yb-in'); }
     btn.classList.toggle('yb-hide', ready && cleanActive());
   }, 250);
 })();
 </script>
-  <script src="./app.js" defer></script>
 <script id="yb-edition-js">
 (function () {
   var XMAS = Date.parse("2026-12-25T00:00:00+08:00"); // Asia/Shanghai midnight; epoch ms is timezone-independent
-  var params = new URLSearchParams(location.search);
-  var override = params.get("edition");
-  function autoEdition() { return Date.now() < XMAS ? "eve" : "christmas"; }
-  var edition = (override === "eve" || override === "christmas") ? override : autoEdition();
-  var forced = edition !== autoEdition() && (override === "eve" || override === "christmas");
+  var edition = window.__ybEdition || (Date.now() < XMAS ? "eve" : "christmas");
   var html = document.documentElement;
-  html.classList.add(edition === "eve" ? "yb-eve" : "yb-xmas");
   window.__ybEdition = edition;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -969,6 +1003,7 @@ html.yb-xmas #ybXmasSky { z-index: 2; }
         var left = XMAS - Date.now();
         if (!midnightFired && left <= 3000 && left > 0 && !counting) {
           midnightFired = true;
+          closeLetter();
           cd.classList.add("on");
           var last = -1;
           (function tick() {
@@ -992,7 +1027,7 @@ html.yb-xmas #ybXmasSky { z-index: 2; }
     // tapping the top countdown pill previews 3-2-1 + fireworks (eve edition)
     document.addEventListener("click", function (e) {
       if (edition !== "eve") return;
-      var b = e.target && e.target.closest ? e.target.closest("#root button") : null;
+      var b = e.target && e.target.closest ? e.target.closest("#root button, #ybEvePill") : null;
       if (!b) return;
       var t = (b.textContent || "").trim();
       if (t.indexOf("距圣诞节") < 0 && t.indexOf("老陈 & 嫣宝") < 0) return;
@@ -1019,6 +1054,29 @@ html.yb-xmas #ybXmasSky { z-index: 2; }
 
     var title = document.createElement("div"); title.id = "ybXmasTitle"; title.textContent = "嫣宝，圣诞快乐"; document.body.appendChild(title);
 
+    // ---------- Eve waiting room (tree + photos stay hidden until midnight) ----------
+    if (edition === "eve") {
+      var room = document.createElement("div"); room.id = "ybEveRoom";
+      room.innerHTML = '<div class="stars"></div>' +
+        '<button type="button" id="ybEvePill">✨ 老陈 & 嫣宝 · <span id="ybEveLeft">距圣诞节</span></button>' +
+        '<div class="moon"></div>' +
+        '<div class="msg"><div class="t">平安夜快乐，嫣宝</div>' +
+        '<p>圣诞树和我们的 17 个回忆，<br/>会在零点钟声响起时一起打开。</p>' +
+        '<p class="s">在那之前，先收下老陈的这封平安夜信。</p>' +
+        '<button type="button" class="letterbtn">💌 再读一次平安夜的信</button></div>';
+      document.body.appendChild(room);
+      var st = room.querySelector(".stars");
+      for (var si = 0; si < 70; si++) { var sd = document.createElement("i"); sd.style.left = Math.random()*100+"%"; sd.style.top = Math.random()*100+"%"; var sz=1+Math.random()*2; sd.style.width=sd.style.height=sz+"px"; sd.style.animationDelay = -Math.random()*4+"s"; st.appendChild(sd); }
+      room.querySelector(".letterbtn").addEventListener("click", function (e) { e.stopPropagation(); letter.classList.add("on"); });
+      function fmtLeft() {
+        var ms = Math.max(0, XMAS - Date.now()); var tot = Math.floor(ms/1000);
+        var hh = Math.floor(tot/3600), mm = Math.floor((tot%3600)/60), ss = tot%60;
+        return "距圣诞节 " + hh + "时 " + mm + "分 " + ss + "秒";
+      }
+      setInterval(function () { var el = document.getElementById("ybEveLeft"); if (el) el.textContent = fmtLeft(); }, 500);
+    }
+
+
     // ---------- after opening ----------
     var opened = false;
     var scene = document.getElementById("ybGiftScene");
@@ -1035,7 +1093,7 @@ html.yb-xmas #ybXmasSky { z-index: 2; }
       }
       var wait = 0;
       (function whenTree() {
-        if (sceneGone() || wait > 12000) {
+        if ((edition === "eve" ? !document.getElementById("ybGiftScene") : sceneGone()) || wait > 12000) {
           setTimeout(function () {
             if (edition === "christmas") {
               fireworks(3600);
