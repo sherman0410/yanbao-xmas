@@ -382,14 +382,18 @@ html.yb-eve .yb-gift-aurora { opacity: 0.32; filter: blur(26px) hue-rotate(40deg
 html.yb-eve .yb-gift-bokeh { opacity: 0.7; }
 html.yb-eve #ybEveSky { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
 html.yb-eve body { background: #02061a; }
+/* GB-5 fix: the pale glow at the top of the Christmas morning gift screen made the white
+   heading hard to read. Deeper warm amber at the top, glow toned down. */
+/* GB-5 polish: Christmas Day gift screen — deep burgundy / midnight-wine with a warm
+   champagne-gold halo behind the gift box. */
 html.yb-xmas .yb-gift-bg { background:
-  radial-gradient(ellipse 90% 55% at 50% 18%, rgba(255, 236, 180, 0.85), rgba(255, 206, 120, 0.35) 45%, transparent 75%),
-  radial-gradient(ellipse 120% 60% at 50% 100%, rgba(255, 170, 90, 0.45), transparent 70%),
-  linear-gradient(180deg, #f6c56b 0%, #f2b25e 30%, #d98a55 62%, #8e4a4a 100%) !important; }
+  radial-gradient(ellipse 62% 34% at 50% 52%, rgba(255, 214, 140, 0.34), rgba(214, 150, 80, 0.14) 45%, transparent 72%),
+  radial-gradient(ellipse 120% 60% at 50% 110%, rgba(90, 20, 40, 0.45), transparent 70%),
+  linear-gradient(180deg, #1b070e 0%, #380d1a 48%, #14050a 100%) !important; }
 html.yb-xmas .yb-gift-aurora { opacity: 0.25; filter: blur(30px) sepia(0.6); }
 html.yb-xmas .yb-gift-stars { opacity: 0.35; }
 html.yb-xmas .yb-gift-snow i { background: rgba(255, 250, 235, 0.95); }
-html.yb-xmas .yb-gift-head .k, html.yb-xmas .yb-gift-head .t { color: #fff8ea; text-shadow: 0 2px 10px rgba(90, 40, 10, 0.55); }
+html.yb-xmas .yb-gift-head .k, html.yb-xmas .yb-gift-head .t { color: #fffaf0; text-shadow: 0 1px 2px rgba(60, 26, 4, 0.75), 0 2px 10px rgba(70, 30, 6, 0.6); }
 html.yb-xmas .yb-gift-prompt .p { color: #fff6e0; }
 html.yb-xmas .v2-box { filter: drop-shadow(0 18px 22px rgba(80,30,0,0.45)) grayscale(1) sepia(1) saturate(3.2) hue-rotate(-6deg) brightness(1.08) contrast(1.05); }
 html.yb-xmas #ybXmasSky { position: fixed; inset: 0; pointer-events: none; z-index: 0;
@@ -462,13 +466,19 @@ html.yb-eve .yb-gift-scene.yb-bgclear .yb-gift-snow { opacity: 1 !important; }
 #ybEveRoom .letterbtn { margin-top: 14px; height: 36px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255, 226, 170, 0.5);
   background: rgba(255, 226, 170, 0.12); color: #fff1cf; font-size: 14px; cursor: pointer; }
 /* Christmas Day: golden morning sky behind the tree */
+/* GB-5 fix: the Christmas morning glow sits above #root (z-index 2) and was washing out
+   the top of the tree, the star and the top photos. Toned way down to a soft warm tint. */
 html.yb-xmas #ybXmasSky { z-index: 2; mix-blend-mode: normal; pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 32% at 50% 6%, rgba(255, 244, 200, 0.95), rgba(255, 214, 130, 0.55) 45%, transparent 75%),
-    linear-gradient(180deg, rgba(255, 206, 120, 0.88) 0%, rgba(255, 184, 104, 0.70) 22%, rgba(255, 160, 110, 0.42) 42%, rgba(255, 170, 130, 0.16) 58%, transparent 72%);
+    radial-gradient(ellipse 70% 30% at 50% 4%, rgba(255, 226, 160, 0.26), rgba(255, 204, 120, 0.12) 45%, transparent 75%),
+    linear-gradient(180deg, rgba(255, 200, 116, 0.30) 0%, rgba(255, 182, 104, 0.22) 22%, rgba(255, 160, 110, 0.12) 42%, rgba(255, 170, 130, 0.05) 58%, transparent 72%);
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 70%);
   mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 70%);
 }
+/* GB-5 polish: hide bottom action buttons while a photo / gift / letter card is open */
+.ybBottomHud { transition: opacity 0.25s ease; }
+.ybBottomHud.ybHudHidden { opacity: 0 !important; pointer-events: none !important; }
+.ybBottomHud.ybHudHidden * { pointer-events: none !important; }
 </style>
 </head>
 <body>
@@ -921,6 +931,23 @@ html.yb-xmas #ybXmasSky { z-index: 2; mix-blend-mode: normal; pointer-events: no
     var sky = document.createElement("div");
     sky.id = edition === "eve" ? "ybEveSky" : "ybXmasSky";
     document.body.appendChild(sky);
+    if (edition !== "eve") {
+      /* GB-5 polish: on Christmas Day the morning-glow sky (z-index 2 on <body>) sat above
+         #root and washed over the Polaroid ornaments. Park it inside the tree container
+         right after the tree <canvas>, so the canvas stays beneath the glow while the
+         Polaroids (z-index ~300-500) and the HUD render above it. */
+      var placeSky = function () {
+        var cv = document.querySelector("#root canvas");
+        if (!cv || !cv.parentElement) return;
+        var host = cv.parentElement;
+        if (sky.parentElement !== host || sky.previousElementSibling !== cv) {
+          host.insertBefore(sky, cv.nextSibling);
+        }
+        if (sky.style.zIndex !== "1") sky.style.zIndex = "1";
+      };
+      placeSky();
+      setInterval(placeSky, 500);
+    }
 
     // gift tag + denser snow (eve) / heading text
     var tagA = $(".v2-tag .a"), tagB = $(".v2-tag .b");
