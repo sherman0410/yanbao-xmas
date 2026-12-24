@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#05070e" />
+  <meta name="theme-color" content="#1b070e" />
   <title>嫣宝的星河回忆圣诞树</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -12,7 +12,7 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      background: #05070e;
+      background: #1b070e;
       color: #f7f3eb;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -23,7 +23,7 @@
 <style id="yb-gift-css">
 /* ===== 嫣宝礼物盒开场 ===== */
 .yb-gift-scene {
-  position: absolute; inset: 0; z-index: 1180; overflow: hidden;
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; width: 100%; height: 100%; z-index: 1180; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -31,7 +31,7 @@
 }
 .yb-gift-scene.yb-leaving { opacity: 0; pointer-events: none; }
 .yb-gift-bg {
-  position: absolute; inset: 0;
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0;
   background:
     radial-gradient(ellipse 80% 45% at 50% 62%, rgba(120, 28, 52, 0.38), transparent 70%),
     radial-gradient(ellipse 120% 70% at 50% 110%, rgba(60, 30, 70, 0.55), transparent 70%),
@@ -80,9 +80,9 @@
 @keyframes ybOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes ybFly { from { opacity: 0.35; } to { opacity: 1; } }
 
-.yb-gift-float { position: absolute; inset: 0; animation: ybFloat 4.2s ease-in-out infinite; transform-style: preserve-3d; }
+.yb-gift-float { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; animation: ybFloat 4.2s ease-in-out infinite; transform-style: preserve-3d; }
 @keyframes ybFloat { 0%, 100% { transform: translateY(0) rotate(-0.6deg); } 50% { transform: translateY(calc(-9px * var(--s))) rotate(0.6deg); } }
-.yb-gift-wobble { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.35s ease; }
+.yb-gift-wobble { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; transform-style: preserve-3d; transition: transform 0.35s ease; }
 .yb-gift-scene:hover .yb-gift-wobble, .yb-gift-scene:active .yb-gift-wobble { animation: ybWobble 0.9s ease-in-out; }
 @keyframes ybWobble { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-2.2deg) translateX(-2px); } 45% { transform: rotate(2deg) translateX(2px); } 70% { transform: rotate(-1deg); } }
 .yb-gift-world {
@@ -90,7 +90,7 @@
   width: 0; height: 0; transform-style: preserve-3d;
   transform: scale(var(--s)) rotateX(-20deg) rotateY(-28deg);
 }
-.yb-gift-dissolve { position: absolute; inset: 0; transform-style: preserve-3d; }
+.yb-gift-dissolve { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; transform-style: preserve-3d; }
 
 .yb-face { position: absolute; left: 0; top: 0; transform-style: preserve-3d; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
 .yb-velvet-front { background:
@@ -130,7 +130,7 @@
   clip-path: polygon(32% 100%, 68% 100%, 100% 0%, 0% 0%); filter: blur(3px); mix-blend-mode: screen; }
 
 .yb-bow { position: absolute; left: -85px; top: -80px; width: 170px; height: 100px; transform-style: preserve-3d; transform: translate3d(-4px, -24px, 0) rotateX(42deg) translateZ(46px); pointer-events: none; overflow: visible; }
-.yb-bow svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.yb-bow svg { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .yb-bow .half { transform-box: fill-box; transform-origin: 50% 100%; }
 
 .yb-tag-anchor { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: translate3d(92px, -104px, 84px); }
@@ -151,7 +151,7 @@
 
 .yb-gift-prompt { position: relative; z-index: 3; margin-top: clamp(6px, 2vh, 22px); display: flex; flex-direction: column; align-items: center; gap: 12px; transition: opacity 0.35s ease; animation: ybTitleIn 1.4s ease-out 0.5s both; }
 .yb-tap-cue { position: relative; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; }
-.yb-tap-cue .ring { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(255, 224, 160, 0.85); box-shadow: 0 0 14px rgba(255, 210, 130, 0.5), inset 0 0 10px rgba(255, 210, 130, 0.3); animation: ybRing 2s ease-out infinite; }
+.yb-tap-cue .ring { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; border-radius: 50%; border: 1.5px solid rgba(255, 224, 160, 0.85); box-shadow: 0 0 14px rgba(255, 210, 130, 0.5), inset 0 0 10px rgba(255, 210, 130, 0.3); animation: ybRing 2s ease-out infinite; }
 .yb-tap-cue .ring.r2 { animation-delay: 1s; }
 .yb-tap-cue .star { font-size: 20px; color: #ffe7a8; text-shadow: 0 0 12px rgba(255, 214, 120, 0.95); animation: ybStarPulse 2s ease-in-out infinite; }
 @keyframes ybRing { 0% { transform: scale(0.55); opacity: 0.95; } 100% { transform: scale(1.45); opacity: 0; } }
@@ -213,7 +213,7 @@
 @keyframes ybAuraBurst { 0% { opacity: 0.8; } 40% { opacity: 1; transform: translate(-50%, -50%) scale(1.6); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); } }
 .yb-opening .yb-gift-shadow { animation: ybFadeOut 0.8s ease-in 1.3s both; }
 @keyframes ybFadeOut { to { opacity: 0; } }
-.yb-gift-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 45%, rgba(255, 246, 214, 0.95), rgba(255, 214, 150, 0.55) 30%, transparent 70%); z-index: 6; }
+.yb-gift-flash { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 45%, rgba(255, 246, 214, 0.95), rgba(255, 214, 150, 0.55) 30%, transparent 70%); z-index: 6; }
 .yb-opening .yb-gift-flash { animation: ybFlash 1.3s ease-out 1.25s both; }
 @keyframes ybFlash { 0% { opacity: 0; } 35% { opacity: 0.85; } 100% { opacity: 0; } }
 
@@ -228,7 +228,7 @@
 @keyframes ybCore { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.8); } }
 .yb-greet { top: calc(-34px * var(--s)) !important; z-index: 5; }
 
-.v2-stage-extra { position:absolute; inset:0; pointer-events:none; }
+.v2-stage-extra { position:absolute; top:0;right:0;bottom:0;left:0;inset:0; pointer-events:none; }
 .v2-halo { position:absolute; left:50%; top:calc(170px*var(--s)); width:calc(330px*var(--s)); height:calc(330px*var(--s)); transform:translate(-50%,-50%); border-radius:50%;
   background: radial-gradient(circle, rgba(255,214,140,0.10) 0%, rgba(255,190,120,0.05) 45%, transparent 70%); }
 .v2-halo::before, .v2-halo::after { content:""; position:absolute; inset:6%; border-radius:50%; border:1px dashed rgba(255,222,150,0.35); animation: v2Spin 40s linear infinite; }
@@ -237,7 +237,7 @@
 .v2-pedestal { position:absolute; left:50%; top:calc(262px*var(--s)); width:calc(300px*var(--s)); height:calc(70px*var(--s)); transform:translate(-50%,-50%); border-radius:50%;
   background: radial-gradient(ellipse, rgba(255,226,160,0.55), rgba(255,180,100,0.18) 45%, transparent 72%); filter: blur(3px); animation: ybAura 3.2s ease-in-out infinite; }
 .v2-boxwrap { position:absolute; left:50%; top:calc(6px*var(--s)); width:calc(330px*var(--s)); height:calc(330px*var(--s)); transform:translateX(-50%); }
-.v2-box { position:absolute; inset:0; width:100%; height:100%; overflow:visible; filter: drop-shadow(0 18px 22px rgba(0,0,0,0.55)); }
+.v2-box { position:absolute; top:0;right:0;bottom:0;left:0;inset:0; width:100%; height:100%; overflow:visible; filter: drop-shadow(0 18px 22px rgba(0,0,0,0.55)); }
 .v2-lid { transform-box: fill-box; }
 .v2-inside { opacity: 0; }
 .v2-tagwrap { position:absolute; left:72%; top:47%; width:0; height:0; animation: ybTagSwing 4.6s ease-in-out infinite; transform-origin: 0 0; }
@@ -380,7 +380,7 @@ html.yb-eve .yb-gift-bg { background:
   linear-gradient(180deg, #01030f 0%, #030a26 42%, #06143a 72%, #081a46 100%) !important; }
 html.yb-eve .yb-gift-aurora { opacity: 0.32; filter: blur(26px) hue-rotate(40deg); }
 html.yb-eve .yb-gift-bokeh { opacity: 0.7; }
-html.yb-eve #ybEveSky { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+html.yb-eve #ybEveSky { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; pointer-events: none; z-index: 0; }
 html.yb-eve body { background: #02061a; }
 /* GB-5 fix: the pale glow at the top of the Christmas morning gift screen made the white
    heading hard to read. Deeper warm amber at the top, glow toned down. */
@@ -396,14 +396,14 @@ html.yb-xmas .yb-gift-snow i { background: rgba(255, 250, 235, 0.95); }
 html.yb-xmas .yb-gift-head .k, html.yb-xmas .yb-gift-head .t { color: #fffaf0; text-shadow: 0 1px 2px rgba(60, 26, 4, 0.75), 0 2px 10px rgba(70, 30, 6, 0.6); }
 html.yb-xmas .yb-gift-prompt .p { color: #fff6e0; }
 html.yb-xmas .v2-box { filter: drop-shadow(0 18px 22px rgba(80,30,0,0.45)) grayscale(1) sepia(1) saturate(3.2) hue-rotate(-6deg) brightness(1.08) contrast(1.05); }
-html.yb-xmas #ybXmasSky { position: fixed; inset: 0; pointer-events: none; z-index: 0;
+html.yb-xmas #ybXmasSky { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; pointer-events: none; z-index: 0;
   background: linear-gradient(180deg, rgba(255, 196, 96, 0.62) 0%, rgba(255, 176, 90, 0.40) 30%, rgba(255, 160, 90, 0.16) 60%, rgba(255, 170, 100, 0.05) 100%); mix-blend-mode: screen; }
 html.yb-xmas #ybXmasSky { z-index: 2; }
 .v2-tag .a.yb-eve-a { font-size: 15px; letter-spacing: 1px; margin-top: 9px; }
 .v2-tag .b.yb-eve-b { font-size: 12px; font-style: normal; letter-spacing: 2px; }
 
-#ybFx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1300; }
-#ybCount { position: fixed; inset: 0; pointer-events: none; z-index: 1310; display: flex; align-items: center; justify-content: center; flex-direction: column; opacity: 0; transition: opacity 0.4s ease;
+#ybFx { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1300; }
+#ybCount { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; pointer-events: none; z-index: 1310; display: flex; align-items: center; justify-content: center; flex-direction: column; opacity: 0; transition: opacity 0.4s ease;
   background: radial-gradient(circle at 50% 50%, rgba(2, 6, 26, 0.35), rgba(2, 6, 26, 0.78) 70%); }
 #ybCount.on { opacity: 1; }
 #ybCount .lbl { font-size: 14px; letter-spacing: 6px; color: rgba(255, 232, 180, 0.9); margin-bottom: 10px; text-shadow: 0 0 14px rgba(255, 200, 120, 0.7); }
@@ -417,7 +417,7 @@ html.yb-xmas #ybXmasSky { z-index: 2; }
 #ybXmasTitle.on { animation: ybXmasTitle 4.2s ease both; }
 @keyframes ybXmasTitle { 0% { opacity: 0; transform: translate(-50%, 24px) scale(0.85); filter: blur(6px); } 18% { opacity: 1; transform: translate(-50%, 0) scale(1); filter: blur(0); } 78% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -16px) scale(1.02); } }
 
-#ybEdLetter { position: fixed; inset: 0; z-index: 1250; display: none; align-items: center; justify-content: center; padding: 24px;
+#ybEdLetter { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 1250; display: none; align-items: center; justify-content: center; padding: 24px;
   background: rgba(3, 6, 18, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 #ybEdLetter.on { display: flex; animation: ybEdFade 0.5s ease both; }
 @keyframes ybEdFade { from { opacity: 0; } to { opacity: 1; } }
@@ -442,7 +442,7 @@ html.yb-xmas #ybXmasSky { z-index: 2; }
   window.__ybEdition = ed;
   document.documentElement.classList.add(ed === "eve" ? "yb-eve" : "yb-xmas");
   // Eve: the tree app (and its 17 photos) is never loaded.
-  if (ed === "christmas") document.write('<script src="./app.js" defer><\/script>');
+  // GB-6: app.js is loaded asynchronously at the end of <body> (Christmas Day only).
 })();
 </script>
 <style id="yb-eve-lock-css">
@@ -451,7 +451,7 @@ html.yb-eve .yb-gift-scene.yb-bgclear { background: transparent !important; }
 html.yb-eve .yb-gift-scene.yb-bgclear .yb-gift-bg { opacity: 1 !important; }
 html.yb-eve .yb-gift-scene.yb-bgclear .yb-gift-stars { opacity: 1 !important; }
 html.yb-eve .yb-gift-scene.yb-bgclear .yb-gift-snow { opacity: 1 !important; }
-#ybEveRoom { position: fixed; inset: 0; z-index: 1; overflow: hidden; color: #fff6e6;
+#ybEveRoom { position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 1; overflow: hidden; color: #fff6e6;
   background: radial-gradient(ellipse 90% 50% at 50% 70%, rgba(30, 60, 140, 0.42), transparent 70%), linear-gradient(180deg, #01030f 0%, #030a26 45%, #06143a 75%, #081a46 100%); }
 #ybEveRoom .stars i { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(255,244,214,0.9); animation: ybTwinkle 2.4s ease-in-out infinite alternate; }
 #ybEveRoom .moon { position: absolute; right: 14%; top: 16%; width: 64px; height: 64px; border-radius: 50%;
@@ -479,6 +479,22 @@ html.yb-xmas #ybXmasSky { z-index: 2; mix-blend-mode: normal; pointer-events: no
 .ybBottomHud { transition: opacity 0.25s ease; }
 .ybBottomHud.ybHudHidden { opacity: 0 !important; pointer-events: none !important; }
 .ybBottomHud.ybHudHidden * { pointer-events: none !important; }
+</style>
+<style id="yb-compat-css">
+/* GB-6: never paint pitch black on first frame; edition colours */
+html, body, #root { background-color: #1b070e; }
+html.yb-xmas, html.yb-xmas body, html.yb-xmas #root { background-color: #1b070e; }
+html.yb-eve, html.yb-eve body, html.yb-eve #root { background-color: #02061a; }
+#ybGiftScene { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; }
+/* dvh fallback for older WeChat / iOS WebViews */
+#root > div { height: 100% !important; }
+/* GB-6: gentle waiting text while the tree app is still downloading */
+#ybTreeWait { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 1170; display: flex; align-items: center; justify-content: center;
+  pointer-events: none; opacity: 0; transition: opacity 0.5s ease;
+  background: radial-gradient(ellipse 62% 34% at 50% 52%, rgba(255, 214, 140, 0.22), rgba(214, 150, 80, 0.08) 45%, transparent 72%), linear-gradient(180deg, #1b070e 0%, #380d1a 48%, #14050a 100%); }
+#ybTreeWait.on { opacity: 1; }
+#ybTreeWait span { color: #ffe6ad; font-size: 16px; letter-spacing: 3px; text-shadow: 0 0 14px rgba(255, 206, 120, 0.7); animation: ybWaitPulse 1.8s ease-in-out infinite; }
+@keyframes ybWaitPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
 </style>
 </head>
 <body>
@@ -801,7 +817,7 @@ html.yb-xmas #ybXmasSky { z-index: 2; mix-blend-mode: normal; pointer-events: no
     var cv=document.createElement('canvas'); cv.className='yb-helix';
     var dpr=Math.max(2, window.devicePixelRatio||1);
     var W=innerWidth,H=innerHeight; cv.width=W*dpr; cv.height=H*dpr;
-    cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;';
+    cv.style.cssText='position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;';
     scene.appendChild(cv);
     var ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
     var box=scene.querySelector('.v2-box').getBoundingClientRect();
@@ -1141,6 +1157,60 @@ html.yb-xmas #ybXmasSky { z-index: 2; mix-blend-mode: normal; pointer-events: no
     }
 
   });
+})();
+</script>
+<script id="yb-app-loader">
+(function () {
+  // Christmas Day only: load the tree app without blocking first paint, retry once if the network drops it.
+  if (window.__ybEdition !== "christmas") return;
+  function load(src, retried) {
+    var s = document.createElement("script");
+    s.src = src; s.async = true;
+    s.onerror = function () {
+      if (s.parentNode) s.parentNode.removeChild(s);
+      if (!retried) load("./app.js?r=1", true);
+      else window.__ybAppFailed = true;
+    };
+    (document.body || document.documentElement).appendChild(s);
+  }
+  load("./app.js", false);
+
+  // If the gift finishes opening before #root canvas exists, show a warm waiting text until it mounts.
+  var waitEl = null, tapped = false;
+  function canvasReady() { return !!document.querySelector("#root canvas"); }
+  function showWait() {
+    if (waitEl || canvasReady()) return;
+    waitEl = document.createElement("div"); waitEl.id = "ybTreeWait";
+    var sp = document.createElement("span"); sp.textContent = "\u6b63\u5728\u4e3a\u4f60\u70b9\u4eae\u661f\u6cb3\u5723\u8bde\u6811\u2026";
+    waitEl.appendChild(sp);
+    document.body.appendChild(waitEl);
+    setTimeout(function () { if (waitEl) waitEl.classList.add("on"); }, 20);
+  }
+  function hideWait() {
+    if (!waitEl) return;
+    var w = waitEl; waitEl = null;
+    w.classList.remove("on");
+    setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 520);
+  }
+  function bind() {
+    var scene = document.getElementById("ybGiftScene");
+    if (!scene) return;
+    var onTap = function () {
+      if (tapped) return; tapped = true;
+      var t0 = Date.now();
+      (function watch() {
+        if (canvasReady()) { hideWait(); return; }
+        var sc = document.getElementById("ybGiftScene");
+        // the gift background turns transparent ~0.7s after the tap; cover the gap from then on
+        if (!sc || sc.classList.contains("yb-bgclear") || Date.now() - t0 > 1100) showWait();
+        setTimeout(watch, 120);
+      })();
+    };
+    scene.addEventListener("pointerup", onTap);
+    scene.addEventListener("click", onTap);
+    scene.addEventListener("touchend", onTap);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind); else bind();
 })();
 </script>
 </body>
