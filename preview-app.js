@@ -15000,7 +15000,8 @@ Error generating stack: ` +
       [u0, Us] = (0, L.useState)(!1),
       [ybDir, ybSetDir] = (0, L.useState)("jump"),
       [ybZoom, ybSetZoom] = (0, L.useState)(!1);
-    let ybStrip = (0, L.useRef)(null),
+    let ybHudA = 1,
+      ybStrip = (0, L.useRef)(null),
       ybZoomRef = (0, L.useRef)(!1);
     (0, L.useEffect)(() => {
       ybZoomRef.current = ybZoom;
@@ -16959,7 +16960,14 @@ Error generating stack: ` +
                   E.sy < X - 60
                 ) {
                   let Y = Math.max(0, Math.min(1, (545 - E.depth) / 145)),
-                    p = Vu * (0.25 + 0.75 * Y),
+                    /* GB-5 polish: front-facing polaroids near-opaque, back ones stay faded */
+                    ybFront = Math.max(0, Math.min(1, (Y - 0.15) / 0.25)),
+                    ybBack = 0.28 + 0.3 * Y,
+                    ybFull = ybBack + (0.98 - ybBack) * ybFront,
+                    p =
+                      Vu *
+                      (ybBack +
+                        (ybFull - ybBack) * Math.min(1, Vu / 0.6)),
                     tt = 0.65 + 0.42 * Vu * (0.7 + 0.3 * Y);
                   ((q.style.opacity = p.toFixed(3)),
                     (q.style.pointerEvents = p > 0.38 ? "auto" : "none"),
@@ -17523,6 +17531,14 @@ Error generating stack: ` +
             let Hn = X - (jt ? 104 : 112);
             if (
               (c.save(),
+              /* GB-5 polish: fade bottom HUD text while photo / gift / letter card is open */
+              ((ybHudA +=
+                ((h.current !== null || V.current !== null || T.current
+                  ? 0
+                  : 1) -
+                  ybHudA) *
+                0.12),
+              (c.globalAlpha = ybHudA < 0.01 ? 0 : ybHudA)),
               (c.textAlign = "center"),
               (c.textBaseline = "middle"),
               (c.font = `600 ${jt ? 11 : 13}px Georgia, serif`),
@@ -17560,15 +17576,7 @@ Error generating stack: ` +
                 bl,
                 _ ? Hn + 40 : Hn + 10,
               ),
-              K.current ||
-                ((c.font =
-                  '400 11px "PingFang SC", "Microsoft YaHei", sans-serif'),
-                (c.fillStyle = "rgba(255, 255, 255, 0.48)"),
-                c.fillText(
-                  "\u6ED1\u52A8\u65CB\u8F6C \xB7 \u53CC\u6307\u653E\u5927\u89E3\u9501\u56DE\u5FC6 \xB7 \u8FDE\u70B9\u6811\u9876\u661F 3 \u4E0B\u6709\u60CA\u559C",
-                  bl,
-                  48,
-                )),
+              /* GB-5 polish: top hint removed (overlapped the countdown pill) */
               c.restore(),
               (Zt = window.requestAnimationFrame(l1)));
           };
@@ -17850,6 +17858,8 @@ Error generating stack: ` +
         (0, D.jsx)("canvas", {
           ref: e,
           style: {
+            position: "relative",
+            zIndex: 0,
             display: "block",
             width: "100%",
             height: "100%",
@@ -17889,7 +17899,7 @@ Error generating stack: ` +
                   padding: "5px 5px 0",
                   borderRadius: "3px",
                   background:
-                    "linear-gradient(160deg, #fffdf6 0%, #fbf3e1 55%, #f3e4c6 100%)",
+                    "#fbf5e8",
                   border: "1px solid rgba(214, 176, 104, 0.75)",
                   boxShadow:
                     "0 0 16px 3px rgba(255, 206, 120, 0.42), 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.7)",
@@ -18102,7 +18112,9 @@ Error generating stack: ` +
               alignItems: "center",
               justifyContent: "center",
               padding: "16px",
-              backgroundColor: "rgba(4, 8, 20, 0.16)",
+              backgroundColor: "rgba(4, 8, 20, 0.56)",
+              backdropFilter: "blur(4px)",
+              WebkitBackdropFilter: "blur(4px)",
             },
             children: (0, D.jsxs)(
               "div",
@@ -18749,7 +18761,9 @@ Error generating stack: ` +
               alignItems: "center",
               justifyContent: "center",
               padding: "18px",
-              backgroundColor: "rgba(4, 8, 20, 0.14)",
+              backgroundColor: "rgba(4, 8, 20, 0.56)",
+              backdropFilter: "blur(4px)",
+              WebkitBackdropFilter: "blur(4px)",
               animation: "jyFadeIn 0.3s ease-out",
             },
             children: (0, D.jsxs)(
@@ -18899,7 +18913,9 @@ Error generating stack: ` +
               alignItems: "center",
               justifyContent: "center",
               padding: "20px",
-              backgroundColor: "rgba(4, 8, 20, 0.22)",
+              backgroundColor: "rgba(4, 8, 20, 0.56)",
+              backdropFilter: "blur(4px)",
+              WebkitBackdropFilter: "blur(4px)",
             },
             children: (0, D.jsxs)("div", {
               onClick: (N) => N.stopPropagation(),
@@ -19189,6 +19205,9 @@ Error generating stack: ` +
           }),
         !Tn &&
           (0, D.jsxs)("div", {
+            className:
+              "ybBottomHud" +
+              (ie || Fl !== null || a0 ? " ybHudHidden" : ""),
             style: {
               position: "absolute",
               bottom: "14px",
